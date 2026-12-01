@@ -48,6 +48,11 @@ m = np.mean(X, axis=0)
 s = np.std(X, axis=0)
 
 X = (X - m) / s
+# print('--')
+# print(m)
+# print(s)
+# print(X)
+# print('--')
 # запускаем алгоритм кластеризации для данных
 centers, all_centers, errors = k_means(k, X)
 

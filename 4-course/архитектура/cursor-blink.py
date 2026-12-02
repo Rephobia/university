@@ -25,7 +25,7 @@ while True:
         last_movement = now
         last_blink = now
 
-    elif now - last_movement >= 5:
+    elif now - last_movement >= 3:
 
         if now - last_blink >= 1:
             new_x = random.randint(0, width - 1)

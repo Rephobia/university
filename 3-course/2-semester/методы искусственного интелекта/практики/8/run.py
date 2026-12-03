@@ -1,6 +1,7 @@
 from PIL import Image
 
 im = Image.open('cat.jpg')
+im.show()
 w, h = im.size
 
 border_size = 50
@@ -13,5 +14,4 @@ framed = Image.new(im.mode, (new_w, new_h), frame_color)
 
 framed.paste(im, (border_size, border_size))
 
-framed.save('framed.png', 'PNG')
 framed.show()

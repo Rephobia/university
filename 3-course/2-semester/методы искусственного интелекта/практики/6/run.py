@@ -3,6 +3,7 @@ from decision_tree import *
 import classify as clf
 
 # обучающее множество
+# iq, articles, education, рост вес 
 X = np.array([
   [110, 1, 1, 2.8],     # FIT
   [95,  2, 1, 2.2],     # FIT
@@ -41,7 +42,7 @@ else:
 print('Test yourself!')
 iq = int(input('iq: '))
 articles = int(input('articles: '))
-obr = int(input('obr: '))
+obr = int(input('education: '))
 ratio = float(input('ratio: '))
 # 
 if clf.classify(np.array([iq, articles, obr, ratio])) == FIT:

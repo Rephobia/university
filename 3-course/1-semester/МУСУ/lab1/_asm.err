@@ -1,0 +1,17 @@
+Creating   'lab1.eep'
+Creating   'lab1.hex'
+Creating   'lab1.obj'
+Creating   'lab1.lis'
+Creating   'lab1.map'
+
+Assembling 'lab1.asm'
+Including  'C:\VMLAB\include\m16def.inc'
+
+Program memory usage:
+Code             :  109 words
+Constants (dw/db):   20 words
+Unused           :    0 words
+Total            :  129 words
+
+Assembly complete with no errors.
+Deleting   'lab1.eep'

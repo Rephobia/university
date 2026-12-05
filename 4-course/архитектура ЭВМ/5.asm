@@ -1,0 +1,22 @@
+MOV @D,R0
+
+
+M:
+MOVB (R0),R2
+
+CMP 0, R2
+JZ EXIT
+
+AND DF,R2
+MOVB R2,(R0)
+ADD 1,R0
+JMP M
+
+EXIT:
+STOP   
+
+STOP
+D:
+DATA "abcde"
+
+

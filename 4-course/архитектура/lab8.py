@@ -4,7 +4,6 @@ from PyQt5.QtWidgets import (
     QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout,
     QPushButton, QLabel, QLineEdit, QFileDialog, QMessageBox
 )
-from PyQt5.QtCore import Qt
 import pyqtgraph as pg
 
 # ---------- Параметры из методички ----------
@@ -152,12 +151,16 @@ class MainWindow(QMainWindow):
         self.data_adc = chunk * ADC_SCALE
 
         # 2) БПФ 
-        spectrum = np.fft.fft(self.data_adc)
-        # 3) Спектр: мощность первых 256 бинов
-        self.data_sp = np.abs(spectrum[:N_SP]) ** 2
-        self.data_sp[0] = 0.0
-        self.data_sp2 = float(np.max(self.data_sp)) if N_SP > 1 else 0.0
+        d_r = self.data_adc.copy().tolist()   # действительная часть = сигнал
+        d_i = [0.0] * N_OSC                   # мнимая часть = 0
+        fourea(d_r, d_i, N_OSC, -1)           # прямое БПФ
 
+        # 3) Спектр: мощность первых 256 бинов
+        self.data_sp = np.zeros(N_SP, dtype=float)
+        self.data_sp[0] = 0.0
+        for i in range(1, N_SP):
+            self.data_sp[i] = d_r[i] * d_r[i] + d_i[i] * d_i[i]
+        self.data_sp2 = float(np.max(self.data_sp))
         # 4) Вывод осциллограммы
         self.curve_sig.setData(np.arange(N_OSC), self.data_adc)
 
